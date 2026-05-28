@@ -7,10 +7,10 @@
     <style>
         :root {
             --bg-page: #fbf7f2;
-            --bg-card: #fffdf9;
             --bg-soft: #f5eee5;
+            --bg-card: #fffdf9;
             --line: #eadfd2;
-            --line-strong: #dfcfbe;
+            --line-strong: #e2d3c2;
             --text-strong: #27323c;
             --text-main: #4f5d69;
             --text-muted: #7c8791;
@@ -19,8 +19,8 @@
             --health-soft: #eef6f1;
             --health-line: #cfe3d7;
             --health-text: #416756;
-            --shadow-lg: 0 24px 50px rgba(53, 44, 34, 0.12);
-            --shadow-md: 0 12px 28px rgba(75, 63, 49, 0.08);
+            --shadow-lg: 0 22px 46px rgba(53, 44, 34, 0.12);
+            --shadow-sm: 0 10px 22px rgba(75, 63, 49, 0.06);
         }
 
         * {
@@ -127,8 +127,8 @@
             font-size: 40px;
             line-height: 1;
             font-weight: 800;
-            letter-spacing: -1px;
             color: var(--text-strong);
+            letter-spacing: -1px;
         }
 
         .hero-title {
@@ -146,23 +146,23 @@
         }
 
         .section {
-            margin-top: 24px;
+            margin-top: 30px;
         }
 
         .section-title {
             display: flex;
             align-items: center;
             gap: 10px;
-            margin: 0 4px 12px;
+            margin: 0 4px 14px;
             color: var(--text-strong);
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 800;
         }
 
         .section-title::before {
             content: "";
             width: 6px;
-            height: 22px;
+            height: 20px;
             border-radius: 999px;
             background: linear-gradient(180deg, #dfab76 0%, #c77a37 100%);
         }
@@ -171,19 +171,19 @@
             padding: 20px;
             border-radius: 30px;
             background: linear-gradient(180deg, #fffdf9 0%, #faf3ea 100%);
-            border: 1px solid var(--line);
+            border: 1px solid #e7d7c6;
             box-shadow: var(--shadow-lg);
         }
 
         .medicine-head {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
             gap: 12px;
         }
 
         .medicine-next {
-            font-size: 34px;
+            font-size: 36px;
             line-height: 1;
             font-weight: 800;
             color: var(--text-strong);
@@ -191,17 +191,17 @@
         }
 
         .medicine-title {
-            margin-top: 10px;
-            font-size: 24px;
+            margin-top: 12px;
+            font-size: 22px;
             font-weight: 800;
             color: var(--text-strong);
         }
 
         .medicine-time {
-            margin-top: 6px;
-            font-size: 17px;
+            margin-top: 8px;
+            font-size: 16px;
             font-weight: 700;
-            color: var(--text-main);
+            color: var(--text-muted);
         }
 
         .medicine-badge {
@@ -215,28 +215,22 @@
             background: var(--health-soft);
             border: 1px solid var(--health-line);
             color: var(--health-text);
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 800;
         }
 
-        .medicine-note {
-            margin-top: 12px;
-            font-size: 16px;
-            color: var(--text-muted);
-        }
-
         .medicine-list {
-            margin-top: 16px;
+            margin-top: 18px;
             padding: 12px 14px;
             border-radius: 18px;
-            background: rgba(245, 238, 229, 0.72);
+            background: rgba(245, 238, 229, 0.76);
             border: 1px solid var(--line);
         }
 
         .medicine-list-title {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 800;
-            color: var(--text-main);
+            color: var(--text-muted);
         }
 
         .medicine-items {
@@ -249,13 +243,13 @@
         .medicine-item {
             display: inline-flex;
             align-items: center;
-            min-height: 32px;
+            min-height: 30px;
             padding: 0 12px;
             border-radius: 999px;
             background: #fff;
             border: 1px solid var(--line);
             color: var(--text-main);
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
         }
 
@@ -285,9 +279,25 @@
             margin-top: 16px;
             padding: 12px 14px;
             border-radius: 18px;
-            background: rgba(245, 238, 229, 0.72);
-            font-size: 16px;
+            background: rgba(245, 238, 229, 0.76);
+            font-size: 15px;
             color: var(--text-main);
+        }
+
+        .action-link {
+            display: inline-block;
+            margin-top: 16px;
+            color: #9a6233;
+            font-size: 15px;
+            font-weight: 800;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(154, 98, 51, 0.28);
+            padding-bottom: 2px;
+        }
+
+        .metrics-wrap {
+            padding: 18px 0 0;
+            border-top: 1px dashed #e4d6c8;
         }
 
         .metrics-grid {
@@ -296,26 +306,27 @@
             gap: 14px;
         }
 
-        .metric-card,
-        .record-card {
-            border-radius: 24px;
-        }
-
         .metric-card {
-            padding: 18px 14px;
-            min-height: 146px;
+            min-height: 152px;
+            padding: 20px 14px 18px;
+            border-radius: 24px;
             background: linear-gradient(180deg, #fffefd 0%, #faf6f1 100%);
             border: 1px solid #efe4d8;
         }
 
+        .metric-card.is-alert {
+            border-color: #d9a19a;
+            background: linear-gradient(180deg, #fff8f6 0%, #fff2ef 100%);
+        }
+
         .metric-name {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 800;
             color: var(--text-strong);
         }
 
         .metric-value {
-            margin-top: 18px;
+            margin-top: 22px;
             font-size: 30px;
             line-height: 1.1;
             font-weight: 800;
@@ -330,7 +341,7 @@
         }
 
         .metric-state {
-            margin-top: 14px;
+            margin-top: 16px;
         }
 
         .metric-pill {
@@ -346,22 +357,52 @@
             font-weight: 800;
         }
 
-        .metric-card.is-alert {
-            border-color: #d9a19a;
-            background: linear-gradient(180deg, #fff8f6 0%, #fff2ef 100%);
-        }
-
         .metric-card.is-alert .metric-pill {
             background: #fff0ed;
             border-color: #e1b0aa;
             color: #a14a3f;
         }
 
-        .record-card {
-            padding: 18px 0 0;
-            background: transparent;
-            border: none;
-            box-shadow: none;
+        .metrics-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 12px;
+            padding: 0 4px;
+        }
+
+        .metrics-update {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        .summary-strip {
+            padding: 14px 16px;
+            border-radius: 20px;
+            background: linear-gradient(180deg, #f6efe6 0%, #f2e8dd 100%);
+            border: 1px solid #e7dacb;
+        }
+
+        .summary-label {
+            font-size: 15px;
+            font-weight: 800;
+            color: #8f6338;
+        }
+
+        .summary-text {
+            margin-top: 6px;
+            font-size: 17px;
+            color: var(--text-strong);
+            font-weight: 700;
+        }
+
+        .record-list {
+            padding: 18px;
+            border-radius: 24px;
+            background: rgba(255, 253, 249, 0.96);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow-sm);
         }
 
         .record-head {
@@ -369,11 +410,10 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            padding: 0 2px;
         }
 
         .record-title {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 800;
             color: var(--text-strong);
         }
@@ -392,67 +432,43 @@
             font-weight: 800;
         }
 
-        .record-note {
+        .record-items {
             margin-top: 14px;
-            padding: 14px 16px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .record-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
             border-radius: 18px;
-            background: rgba(255, 253, 249, 0.85);
-            border: 1px solid var(--line);
-            font-size: 16px;
+            background: #fbf7f1;
+            border: 1px solid #eee1d4;
+            font-size: 15px;
             color: var(--text-main);
+        }
+
+        .record-time {
+            font-weight: 800;
+            color: var(--text-strong);
+        }
+
+        .record-note {
+            color: var(--text-muted);
         }
 
         .record-link {
             display: inline-block;
             margin-top: 14px;
             color: #9a6233;
-            font-size: 16px;
-            font-weight: 800;
-            text-decoration: none;
-            border-bottom: 1px solid rgba(154, 98, 51, 0.28);
-            padding-bottom: 2px;
-        }
-
-        .action-link {
-            display: inline-block;
-            margin-top: 16px;
-            color: #9a6233;
-            font-size: 16px;
-            font-weight: 800;
-            text-decoration: none;
-            border-bottom: 1px solid rgba(154, 98, 51, 0.28);
-            padding-bottom: 2px;
-        }
-
-        .summary-card {
-            padding: 0;
-            border-radius: 22px;
-            background: transparent;
-            border: none;
-            color: var(--text-main);
-        }
-
-        .summary-title {
-            font-size: 18px;
-            font-weight: 800;
-            color: var(--text-strong);
-        }
-
-        .summary-text {
-            margin-top: 8px;
-            padding: 12px 14px;
-            border-radius: 18px;
-            background: rgba(244, 237, 228, 0.75);
-            border: 1px solid var(--line);
-            font-size: 16px;
-            color: var(--text-main);
-        }
-
-        .metrics-update {
-            margin-top: 12px;
-            padding-left: 4px;
             font-size: 15px;
-            color: var(--text-muted);
+            font-weight: 800;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(154, 98, 51, 0.28);
+            padding-bottom: 2px;
         }
 
         .toast {
@@ -573,21 +589,21 @@
                         <div class="hero-clock" id="live-clock">10:30</div>
                     </div>
                     <div class="hero-title">今天的健康安排</div>
-                    <div class="hero-note">下一次用药 14:00，当前状态平稳</div>
+                    <div class="hero-note">14:00 用药，状态平稳</div>
                 </section>
 
                 <section class="section">
-                    <div class="section-title">下一次用药提醒</div>
+                    <div class="section-title">用药提醒</div>
                     <div class="medicine-card">
                         <div class="medicine-head">
                             <div>
                                 <div class="medicine-next">今天 14:00</div>
                                 <div class="medicine-title">阿司匹林</div>
-                                <div class="medicine-time">本次需服 3 种药，饭后服用</div>
+                                <div class="medicine-time">3 种药，饭后服用</div>
                             </div>
                             <div class="medicine-badge">待服药</div>
                         </div>
-                        <div class="medicine-note">请按本次提醒一起服用，避免漏服。</div>
+
                         <div class="medicine-list">
                             <div class="medicine-list-title">本次药品</div>
                             <div class="medicine-items">
@@ -596,50 +612,64 @@
                                 <span class="medicine-item">降压药 1片</span>
                             </div>
                         </div>
+
                         <button class="medicine-button" id="medicine-button" type="button" onclick="markMedicineTaken()">标记已服药</button>
-                        <div class="pill-status" id="pill-status">今日服药状态：上午已服药 1 次，本次尚未完成。</div>
+                        <div class="pill-status" id="pill-status">今日已服 1 次，本次待完成</div>
                         <a class="action-link" href="javascript:void(0)">添加用药提醒</a>
                     </div>
                 </section>
 
                 <section class="section">
                     <div class="section-title">身体状态</div>
-                    <div class="metrics-grid">
-                        <div class="metric-card">
-                            <div class="metric-name">血压</div>
-                            <div class="metric-value">128/82<span class="metric-unit">mmHg</span></div>
-                            <div class="metric-state"><span class="metric-pill">正常</span></div>
+                    <div class="metrics-wrap">
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-name">血压</div>
+                                <div class="metric-value">128/82<span class="metric-unit">mmHg</span></div>
+                                <div class="metric-state"><span class="metric-pill">正常</span></div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-name">血糖</div>
+                                <div class="metric-value">5.8<span class="metric-unit">mmol/L</span></div>
+                                <div class="metric-state"><span class="metric-pill">正常</span></div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-name">心率</div>
+                                <div class="metric-value">72<span class="metric-unit">次/分</span></div>
+                                <div class="metric-state"><span class="metric-pill">正常</span></div>
+                            </div>
                         </div>
-                        <div class="metric-card">
-                            <div class="metric-name">血糖</div>
-                            <div class="metric-value">5.8<span class="metric-unit">mmol/L</span></div>
-                            <div class="metric-state"><span class="metric-pill">正常</span></div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-name">心率</div>
-                            <div class="metric-value">72<span class="metric-unit">次/分</span></div>
-                            <div class="metric-state"><span class="metric-pill">正常</span></div>
+                        <div class="metrics-meta">
+                            <div class="metrics-update">最近更新：09:20</div>
+                            <a class="action-link" href="javascript:void(0)">记录身体状态</a>
                         </div>
                     </div>
-                    <div class="metrics-update">最近更新：今天 09:20</div>
-                    <a class="action-link" href="javascript:void(0)">记录身体状态</a>
                 </section>
 
                 <section class="section">
-                    <div class="summary-card">
-                        <div class="summary-title">今日状态总结</div>
-                        <div class="summary-text">今天状态平稳，按时用药就好。</div>
+                    <div class="summary-strip">
+                        <div class="summary-label">今日状态</div>
+                        <div class="summary-text">状态平稳，按时用药即可。</div>
                     </div>
                 </section>
 
                 <section class="section">
                     <div class="section-title">服药记录</div>
-                    <div class="record-card">
+                    <div class="record-list">
                         <div class="record-head">
                             <div class="record-title">今日记录</div>
                             <div class="record-status">已服药 1 次</div>
                         </div>
-                        <div class="record-note">上午 08:00 已完成，本次 14:00 待确认。</div>
+                        <div class="record-items">
+                            <div class="record-item">
+                                <span class="record-time">08:00</span>
+                                <span class="record-note">已完成</span>
+                            </div>
+                            <div class="record-item">
+                                <span class="record-time">14:00</span>
+                                <span class="record-note">待确认</span>
+                            </div>
+                        </div>
                         <a class="record-link" href="javascript:void(0)">查看今天详情</a>
                     </div>
                 </section>
@@ -721,7 +751,7 @@
 
             button.innerText = "已完成";
             button.classList.add("is-done");
-            status.innerText = "今日服药状态：上午已服药 1 次，14:00 已确认服药。";
+            status.innerText = "今日已服 2 次，14:00 已确认";
             showToast("已记录本次服药");
 
             if ("speechSynthesis" in window) {
