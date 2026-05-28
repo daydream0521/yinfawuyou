@@ -3,313 +3,387 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>银发无忧 - iPhone 17 Pro 适老化旗舰首页</title>
+    <title>银发无忧 - 首页原型</title>
     <style>
-        /* 基础样式重置 */
+        :root {
+            --bg-shell: #eceff2;
+            --bg-page: #fbf7f2;
+            --bg-card: #fffdf9;
+            --bg-soft: #f5eee5;
+            --line: #eadfd2;
+            --line-strong: #dfcfbe;
+            --text-strong: #27323c;
+            --text-main: #4f5d69;
+            --text-muted: #7c8791;
+            --accent: #c98142;
+            --accent-soft: #f3dfc9;
+            --danger: #b85c4f;
+            --danger-soft: #fff2ef;
+            --danger-line: #e5bbb3;
+            --shadow-lg: 0 24px 50px rgba(53, 44, 34, 0.12);
+            --shadow-md: 0 12px 28px rgba(75, 63, 49, 0.08);
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
             -webkit-user-select: none;
-            -webkit-touch-callout: none; /* 禁用系统长按菜单 */
+            -webkit-touch-callout: none;
         }
 
         body {
-            background-color: #1A1D24;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             min-height: 100vh;
-            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background:
+                radial-gradient(circle at top, rgba(201, 129, 66, 0.16), transparent 30%),
+                linear-gradient(180deg, #efe6da 0%, #e8edf1 100%);
+            color: var(--text-main);
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
         }
 
-        /* 📱 iPhone 17 Pro 窄边框容器建模 */
-        .iphone-17-pro {
+        .phone {
+            position: relative;
             width: 402px;
             height: 874px;
-            background: #F6F8FA;
-            border: 12px solid #2D2E32; /* 钛金属边框 */
-            border-radius: 56px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
-            position: relative;
             overflow: hidden;
+            border: 12px solid #2e3035;
+            border-radius: 56px;
+            background: var(--bg-page);
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.24);
+        }
+
+        .dynamic-island {
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 112px;
+            height: 30px;
+            border-radius: 18px;
+            background: #101010;
+            z-index: 5;
+        }
+
+        .status-bar {
+            height: 54px;
+            padding: 22px 28px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(251, 247, 242, 0.96);
+            color: var(--text-strong);
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .app {
+            height: calc(100% - 54px);
             display: flex;
             flex-direction: column;
         }
 
-        /* 灵动岛 */
-        .dynamic-island {
-            position: absolute;
-            top: 15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 110px;
-            height: 30px;
-            background-color: #000000;
-            border-radius: 20px;
-            z-index: 999;
-        }
-
-        /* 手机顶端系统状态栏 */
-        .phone-header {
-            height: 55px;
-            padding: 22px 32px 0 32px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: #FFFFFF;
-            font-size: 16px;
-            font-weight: 600;
-            color: #1A1A1A;
-            z-index: 90;
-        }
-
-        /* 应用精致天气看板 */
-        .app-status-bar {
-            background: #FFFFFF;
-            padding: 12px 24px 20px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #EBF1F6;
-        }
-
-        .status-time {
-            font-size: 40px;
-            font-weight: 800;
-            color: #0A2540;
-            letter-spacing: -1px;
-        }
-
-        .status-weather {
-            font-size: 20px;
-            color: #516375;
-            text-align: right;
-            line-height: 1.4;
-        }
-
-        /* 滚动内容区 */
-        .scroll-content {
+        .scroll-area {
             flex: 1;
             overflow-y: auto;
-            padding: 8px 18px 100px 18px; /* 预留底部导航栏空间 */
+            padding: 14px 18px 116px;
             scrollbar-width: none;
         }
-        .scroll-content::-webkit-scrollbar { display: none; }
 
-        /* 优雅分组标题 */
-        .section-title {
-            font-size: 22px;
-            font-weight: 700;
-            color: #0A2540;
-            margin: 22px 4px 12px 4px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .section-title::before {
-            content: '';
-            display: inline-block;
-            width: 5px;
-            height: 20px;
-            background: linear-gradient(180deg, #3B8AD9 0%, #2563EB 100%);
-            border-radius: 3px;
+        .scroll-area::-webkit-scrollbar {
+            display: none;
         }
 
-        /* 1-A 方案：重构温和色调、长按防误触 SOS 卡片 */
-        .sos-safe-card {
-            background: linear-gradient(135deg, #FFF3F3 0%, #FFEBEB 100%);
-            border: 2px solid #FCA5A5;
-            border-radius: 28px;
-            padding: 22px 24px;
-            margin-top: 8px;
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.05);
+        .hero {
+            padding: 20px;
+            border-radius: 30px;
+            background: linear-gradient(180deg, #fffaf4 0%, #f8efe4 100%);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow-lg);
         }
-        
-        .sos-flex {
+
+        .hero-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 12px;
         }
 
-        .sos-info h3 {
-            font-size: 26px;
-            color: #991B1B;
+        .brand-chip {
+            display: inline-flex;
+            align-items: center;
+            min-height: 34px;
+            padding: 0 14px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: #905728;
+            font-size: 16px;
             font-weight: 800;
         }
 
-        .sos-info p {
-            font-size: 18px;
-            color: #DC2626;
-            margin-top: 4px;
-            font-weight: 500;
+        .hero-clock {
+            font-size: 40px;
+            line-height: 1;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text-strong);
         }
 
-        .sos-icon-area {
-            width: 64px;
-            height: 64px;
-            background: #FFEEEE;
-            border-radius: 50%;
+        .hero-title {
+            margin-top: 16px;
+            font-size: 24px;
+            line-height: 1.3;
+            font-weight: 800;
+            color: var(--text-strong);
+        }
+
+        .hero-note {
+            margin-top: 8px;
+            font-size: 16px;
+            color: var(--text-muted);
+        }
+
+        .section {
+            margin-top: 18px;
+        }
+
+        .section-title {
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 32px;
-            border: 2px dashed #EF4444;
+            gap: 10px;
+            margin: 0 4px 12px;
+            color: var(--text-strong);
+            font-size: 22px;
+            font-weight: 800;
         }
 
-        /* 长按进度条动画底槽 */
-        .long-press-progress {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            height: 6px;
-            background: linear-gradient(90deg, #F59E0B, #EF4444);
-            width: 0%;
-            transition: width 0.1s linear;
+        .section-title::before {
+            content: "";
+            width: 6px;
+            height: 22px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #dfab76 0%, #c77a37 100%);
         }
 
-        /* 3-A 亲情直达快速拨号 */
-        .contact-row {
+        .sos-card {
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+            border-radius: 30px;
+            background: linear-gradient(180deg, #fff6f4 0%, #ffefec 100%);
+            border: 1.5px solid var(--danger-line);
+            box-shadow: 0 16px 32px rgba(184, 92, 79, 0.1);
+        }
+
+        .sos-row {
             display: flex;
+            align-items: center;
+            justify-content: space-between;
             gap: 14px;
         }
 
-        .contact-card {
-            flex: 1;
-            background: #FFFFFF;
-            border-radius: 24px;
-            padding: 18px 14px;
-            text-align: center;
-            border: 1px solid #E6EDF5;
-            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
-            position: relative;
-            overflow: hidden;
+        .sos-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #963c31;
         }
 
-        .avatar-box {
-            width: 72px;
-            height: 72px;
-            border-radius: 50%;
-            margin: 0 auto 8px auto;
+        .sos-text {
+            margin-top: 4px;
+            font-size: 16px;
+            line-height: 1.45;
+            color: #a35d54;
+        }
+
+        .sos-mark {
+            width: 68px;
+            height: 68px;
+            flex: 0 0 68px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 34px;
-            font-weight: bold;
+            border-radius: 22px;
+            border: 1.5px solid #e1a79f;
+            background: rgba(255, 255, 255, 0.72);
+            color: var(--danger);
+            font-size: 20px;
+            font-weight: 800;
         }
-        .avatar-son { background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%); color: #0369A1; }
-        .avatar-dau { background: linear-gradient(135deg, #FCE7F3 0%, #FBCFE8 100%); color: #BE185D; }
 
-        .contact-name { font-size: 24px; font-weight: 700; color: #1E293B; }
+        .sos-tip {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.72);
+            color: #8f3b31;
+            font-size: 17px;
+            font-weight: 700;
+        }
 
-        /* 常用功能展示仓 */
-        .grid-layout {
+        .sos-progress {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            height: 8px;
+            background: linear-gradient(90deg, #e6a08d 0%, #b85c4f 100%);
+            transition: width 0.1s linear;
+        }
+
+        .contact-panel {
+            padding: 18px;
+            border-radius: 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow-md);
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            gap: 12px;
+        }
+
+        .panel-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-strong);
+        }
+
+        .panel-note {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .contact-row {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 14px;
         }
 
-        .grid-card {
-            background: #FFFFFF;
-            border: 1px solid #E6EDF5;
+        .contact-card,
+        .tool-card {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .contact-card {
+            padding: 18px 14px;
+            text-align: center;
             border-radius: 24px;
-            padding: 20px 16px;
+            background: linear-gradient(180deg, #fffefb 0%, #f8f2e9 100%);
+            border: 1px solid var(--line);
+        }
+
+        .avatar {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 12px;
             display: flex;
             align-items: center;
-            gap: 14px;
-            box-shadow: 0 4px 12px rgba(163, 177, 198, 0.1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card-icon { font-size: 38px; }
-        .card-title { font-size: 24px; font-weight: 700; color: #0A2540; }
-
-        /* 🪵 独创：陪伴式社区动态展示窗口 */
-        .community-window {
-            background: linear-gradient(145deg, #F0FDF4 0%, #DCFCE7 100%);
-            border: 1px solid #BBF7D0;
-            border-radius: 24px;
-            padding: 18px 20px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .community-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .comm-tag {
-            background: #22C55E;
-            color: #FFFFFF;
-            font-size: 14px;
-            font-weight: 700;
-            padding: 2px 8px;
-            border-radius: 8px;
-        }
-
-        .comm-count { font-size: 16px; color: #166534; font-weight: 500; }
-
-        /* 滚动通知动画 */
-        .ticker-wrapper {
-            height: 45px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .ticker-item {
-            font-size: 20px;
-            font-weight: 600;
-            color: #14532D;
-            line-height: 45px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            animation: ticker-slide 8s infinite ease-in-out;
-        }
-
-        @keyframes ticker-slide {
-            0%, 30% { transform: translateY(0); }
-            35%, 65% { transform: translateY(-45px); }
-            70%, 95% { transform: translateY(-90px); }
-            100% { transform: translateY(0); }
-        }
-
-        /* 4-嫩芽绿/暖阳金 水波纹动效 */
-        .ripple {
-            position: absolute;
-            background: linear-gradient(135deg, rgba(34, 197, 94, 0.25), rgba(245, 158, 11, 0.25));
+            justify-content: center;
             border-radius: 50%;
-            transform: scale(0);
-            animation: ripple-effect 0.5s ease-out;
-            pointer-events: none;
-        }
-        @keyframes ripple-effect {
-            to { transform: scale(4); opacity: 0; }
+            color: #fff;
+            font-size: 18px;
+            font-weight: 800;
         }
 
-        /* 2-A 方案：大图标、防误触高级底部导航栏 */
-        .bottom-nav-bar {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 96px;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-top: 1px solid #E2E8F0;
-            display: flex;
-            justify-content: space-around;
+        .avatar-son {
+            background: linear-gradient(180deg, #d4915a 0%, #b96d38 100%);
+        }
+
+        .avatar-daughter {
+            background: linear-gradient(180deg, #d58d85 0%, #b75a58 100%);
+        }
+
+        .contact-name {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--text-strong);
+        }
+
+        .contact-hint {
+            margin-top: 4px;
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .tool-card {
+            min-height: 150px;
+            padding: 18px 16px;
+            border-radius: 26px;
+            background: var(--bg-card);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow-md);
+        }
+
+        .tool-card.wide {
+            grid-column: 1 / -1;
+            min-height: 134px;
+        }
+
+        .tool-tag {
+            display: inline-flex;
             align-items: center;
-            padding: 0 10px 16px 10px; /* 留出全屏触控底条空间 */
-            z-index: 100;
+            justify-content: center;
+            min-width: 58px;
+            min-height: 34px;
+            padding: 0 12px;
+            border-radius: 16px;
+            background: var(--bg-soft);
+            color: #8f6338;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .tool-title {
+            margin-top: 14px;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-strong);
+        }
+
+        .tool-main {
+            margin-top: 8px;
+            font-size: 18px;
+            line-height: 1.4;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .tool-sub {
+            margin-top: 6px;
+            font-size: 15px;
+            line-height: 1.45;
+            color: var(--text-muted);
+        }
+
+        .bottom-nav {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 102px;
+            padding: 8px 10px 18px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            background: rgba(255, 250, 245, 0.97);
+            border-top: 1px solid var(--line);
+            backdrop-filter: blur(10px);
         }
 
         .nav-item {
@@ -317,153 +391,207 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            flex: 1;
-            height: 100%;
+            gap: 6px;
+            border-radius: 22px;
+            color: var(--text-muted);
             cursor: pointer;
-            position: relative;
-            transition: all 0.2s ease;
+        }
+
+        .nav-item.active {
+            background: rgba(201, 129, 66, 0.13);
+            color: #a35f28;
         }
 
         .nav-icon {
-            font-size: 28px;
-            margin-bottom: 2px;
-            transition: transform 0.2s ease;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: #f1e7db;
+            border: 1.5px solid var(--line-strong);
+            color: #8e6b48;
+        }
+
+        .nav-item.active .nav-icon {
+            background: linear-gradient(180deg, #d28b4c 0%, #c47637 100%);
+            border-color: #c47637;
+            color: #fff;
+        }
+
+        .nav-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         .nav-label {
             font-size: 18px;
-            font-weight: 700;
-            color: #64748B;
-        }
-
-        /* 选中态：空气感小气泡包裹特效 */
-        .nav-item.active .nav-icon {
-            transform: translateY(-2px) scale(1.1);
-        }
-
-        .nav-item.active .nav-label {
-            color: #2563EB;
             font-weight: 800;
         }
 
-        .nav-item.active::after {
-            content: '';
-            position: absolute;
-            width: 55px;
-            height: 55px;
-            background: rgba(37, 99, 235, 0.08);
-            border-radius: 18px;
-            z-index: -1;
-            top: 5px;
-        }
-
-        /* 全面屏安全触控线 */
         .home-indicator {
             position: absolute;
-            bottom: 8px;
             left: 50%;
+            bottom: 8px;
             transform: translateX(-50%);
-            width: 140px;
+            width: 142px;
             height: 5px;
-            background-color: #000000;
-            border-radius: 3px;
-            z-index: 110;
+            border-radius: 999px;
+            background: #111;
+            z-index: 10;
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            background: rgba(201, 129, 66, 0.18);
+            animation: ripple-effect 0.45s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-effect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
         }
     </style>
 </head>
 <body>
-
-    <div class="iphone-17-pro">
+    <div class="phone">
         <div class="dynamic-island"></div>
-        
-        <div class="phone-header">
-            <div>中国移动 5G</div>
-            <div style="margin-right: -45px;">100% 🔋</div>
+
+        <div class="status-bar">
+            <span>中国移动 5G</span>
+            <span>100% 电量</span>
         </div>
 
-        <div class="app-status-bar">
-            <div class="status-time" id="live-clock">10:30</div>
-            <div class="status-weather">
-                <strong>北京 晴天 26℃</strong><br>
-                <span>☀️ 适合去公园练太极</span>
-            </div>
-        </div>
-
-        <div class="scroll-content">
-            
-            <div class="sos-safe-card" 
-                 onmousedown="startSOSListen()" onmouseup="endSOSListen()" pushleave="endSOSListen()"
-                 ontouchstart="startSOSListen()" ontouchend="endSOSListen()">
-                <div class="sos-flex">
-                    <div class="sos-info">
-                        <h3>🚨 紧急求助键</h3>
-                        <p id="sos-tip-text">身体不舒服？长按这里3秒</p>
+        <div class="app">
+            <main class="scroll-area">
+                <section class="hero">
+                    <div class="hero-top">
+                        <div class="brand-chip">银发无忧</div>
+                        <div class="hero-clock" id="live-clock">10:30</div>
                     </div>
-                    <div class="sos-icon-area">🤝</div>
-                </div>
-                <div class="long-press-progress" id="sos-bar"></div>
-            </div>
+                    <div class="hero-title" id="greeting-text">今天安排，清晰可见</div>
+                    <div class="hero-note">常用功能一眼就能找到</div>
+                </section>
 
-            <div class="section-title">快速打电话</div>
-            <div class="contact-row">
-                <div class="contact-card" onclick="triggerEffect(event); speak('正在给大儿子打电话')">
-                    <div class="avatar-box avatar-son">爸</div>
-                    <div class="contact-name">大儿子</div>
-                </div>
-                <div class="contact-card" onclick="triggerEffect(event); speak('正在给女儿打电话')">
-                    <div class="avatar-box avatar-dau">妈</div>
-                    <div class="contact-name">女儿</div>
-                </div>
-            </div>
+                <section class="section">
+                    <div class="section-title">紧急求助</div>
+                    <div class="sos-card"
+                         onmousedown="startSOSListen()"
+                         onmouseup="endSOSListen()"
+                         onmouseleave="endSOSListen()"
+                         ontouchstart="startSOSListen()"
+                         ontouchend="endSOSListen()">
+                        <div class="sos-row">
+                            <div>
+                                <div class="sos-title">一键求助</div>
+                                <div class="sos-text">需要时，立刻联系家人。</div>
+                            </div>
+                            <div class="sos-mark">SOS</div>
+                        </div>
+                        <div class="sos-tip" id="sos-tip-text">长按3秒，联系家人并发送位置</div>
+                        <div class="sos-progress" id="sos-bar"></div>
+                    </div>
+                </section>
 
-            <div class="section-title">快捷生活工具</div>
-            <div class="grid-layout">
-                <div class="grid-card" onclick="triggerEffect(event); speak('打开用药提醒，看今天该吃什么药')">
-                    <div class="card-icon">💊</div>
-                    <div class="card-title">用药提醒</div>
-                </div>
-                <div class="grid-card" onclick="triggerEffect(event); speak('打开生活缴费，交水费和电费')">
-                    <div class="card-icon" style="color: #3B8AD9;">💧</div>
-                    <div class="card-title">生活缴费</div>
-                </div>
-            </div>
+                <section class="section">
+                    <div class="section-title">一键联系家人</div>
+                    <div class="contact-panel">
+                        <div class="panel-head">
+                            <div class="panel-title">常用联系人</div>
+                            <div class="panel-note">点击直接拨打</div>
+                        </div>
+                        <div class="contact-row">
+                            <div class="contact-card" onclick="triggerEffect(event); speak('正在给儿子拨打电话')">
+                                <div class="avatar avatar-son">儿</div>
+                                <div class="contact-name">儿子</div>
+                                <div class="contact-hint">直接拨打</div>
+                            </div>
+                            <div class="contact-card" onclick="triggerEffect(event); speak('正在给女儿拨打电话')">
+                                <div class="avatar avatar-daughter">女</div>
+                                <div class="contact-name">女儿</div>
+                                <div class="contact-hint">直接拨打</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-            <div class="section-title">街坊邻居都在看</div>
-            <div class="community-window" onclick="triggerEffect(event); speak('进入长者社区，查看邻居们的精彩分享')">
-                <div class="community-header">
-                    <span class="comm-tag">幸福社区</span>
-                    <span class="comm-count">🟢 280人在线</span>
-                </div>
-                <div class="ticker-wrapper">
-                    <div class="ticker-item">👵 王阿姨分享了“零基础八段锦慢练视频”</div>
-                    <div class="ticker-item">👴 张大爷刚才发布了“今日书法太极成果展”</div>
-                    <div class="ticker-item">🎉 预告：明天上午9点社区活动室有爱心义诊</div>
-                </div>
-            </div>
+                <section class="section">
+                    <div class="section-title">今天要做的事</div>
+                    <div class="tools-grid">
+                        <div class="tool-card" onclick="triggerEffect(event); speak('打开用药提醒，下一次吃药时间是今天下午两点')">
+                            <div class="tool-tag">提醒</div>
+                            <div class="tool-title">用药提醒</div>
+                            <div class="tool-main">下一次：今天 14:00</div>
+                            <div class="tool-sub">按时服用</div>
+                        </div>
 
-        </div>
+                        <div class="tool-card" onclick="triggerEffect(event); speak('打开生活缴费，请选择要办理的项目')">
+                            <div class="tool-tag">生活</div>
+                            <div class="tool-title">生活缴费</div>
+                            <div class="tool-main">水电燃气、话费</div>
+                            <div class="tool-sub">进入后选择项目</div>
+                        </div>
 
-        <div class="bottom-nav-bar">
-            <div class="nav-item active" onclick="switchTab(this, '首页')">
-                <div class="nav-icon">🏡</div>
-                <div class="nav-label">首页</div>
-            </div>
-            <div class="nav-item" onclick="switchTab(this, '健康')">
-                <div class="nav-icon">❤️</div>
-                <div class="nav-label">健康</div>
-            </div>
-            <div class="nav-item" onclick="switchTab(this, '生活')">
-                <div class="nav-icon">🍉</div>
-                <div class="nav-label">生活</div>
-            </div>
-            <div class="nav-item" onclick="switchTab(this, '社区')">
-                <div class="nav-icon">👥</div>
-                <div class="nav-label">社区</div>
-            </div>
-            <div class="nav-item" onclick="switchTab(this, '我的')">
-                <div class="nav-icon">⚙️</div>
-                <div class="nav-label">我的</div>
-            </div>
+                        <div class="tool-card wide" onclick="triggerEffect(event); speak('打开今日提醒，今天最重要的是下午三点社区体检登记')">
+                            <div class="tool-tag">今日</div>
+                            <div class="tool-title">今日提醒</div>
+                            <div class="tool-main">今天最重要：15:00 社区体检登记</div>
+                            <div class="tool-sub">其他重要事项集中查看</div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <nav class="bottom-nav">
+                <div class="nav-item active" onclick="switchTab(this, '首页')">
+                    <div class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 10.5 12 3l9 7.5"></path>
+                            <path d="M6 9.5V20h12V9.5"></path>
+                        </svg>
+                    </div>
+                    <div class="nav-label">首页</div>
+                </div>
+                <div class="nav-item" onclick="switchTab(this, '健康')">
+                    <div class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 20s-6.5-4.35-6.5-9.4A3.9 3.9 0 0 1 9.4 6.7c1.1 0 2.1.47 2.6 1.3.5-.83 1.5-1.3 2.6-1.3a3.9 3.9 0 0 1 3.9 3.9C18.5 15.65 12 20 12 20Z"></path>
+                        </svg>
+                    </div>
+                    <div class="nav-label">健康</div>
+                </div>
+                <div class="nav-item" onclick="switchTab(this, '生活')">
+                    <div class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M7 6h10"></path>
+                            <path d="M6 10h12"></path>
+                            <path d="M8 14h8"></path>
+                            <path d="M9 18h6"></path>
+                        </svg>
+                    </div>
+                    <div class="nav-label">生活</div>
+                </div>
+                <div class="nav-item" onclick="switchTab(this, '我的')">
+                    <div class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="8" r="3.5"></circle>
+                            <path d="M5 19c1.8-3 4.1-4.5 7-4.5s5.2 1.5 7 4.5"></path>
+                        </svg>
+                    </div>
+                    <div class="nav-label">我的</div>
+                </div>
+            </nav>
         </div>
 
         <div class="home-indicator"></div>
@@ -474,56 +602,57 @@
         let progressWidth = 0;
         let progressInterval = null;
 
-        // 4-语音播报逻辑
         function speak(text) {
-            if ('speechSynthesis' in window) {
+            if ("speechSynthesis" in window) {
                 window.speechSynthesis.cancel();
                 const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'zh-CN';
-                utterance.rate = 0.85; // 放慢 15% 语速，贴合听力退化特征
+                utterance.lang = "zh-CN";
+                utterance.rate = 0.9;
                 window.speechSynthesis.speak(utterance);
             }
         }
 
-        // 4-嫩芽绿/暖阳金 治愈系双色水波纹
         function triggerEffect(event) {
             const card = event.currentTarget;
             const circle = document.createElement("span");
             const rect = card.getBoundingClientRect();
             const radius = Math.max(rect.width, rect.height);
-            
+
             circle.style.width = circle.style.height = `${radius}px`;
             circle.style.left = `${event.clientX - rect.left - radius / 2}px`;
             circle.style.top = `${event.clientY - rect.top - radius / 2}px`;
             circle.classList.add("ripple");
-            
+
             const old = card.querySelector(".ripple");
-            if (old) old.remove();
+            if (old) {
+                old.remove();
+            }
+
             card.appendChild(circle);
         }
 
-        // 1-A 方案核心：高级防误触长按求助判定
         function startSOSListen() {
-            // 清理旧状态
             clearInterval(progressInterval);
             clearTimeout(sosTimer);
             progressWidth = 0;
-            document.getElementById('sos-bar').style.width = '0%';
-            document.getElementById('sos-tip-text').innerText = "请按住，不要放手...";
+            document.getElementById("sos-bar").style.width = "0%";
+            document.getElementById("sos-tip-text").innerText = "请按住，不要松手...";
 
-            // 进度条动态递增 (30步达成100%，耗时3秒)
             progressInterval = setInterval(() => {
-                progressWidth += (100 / 30);
-                if(progressWidth >= 100) progressWidth = 100;
-                document.getElementById('sos-bar').style.width = `${progressWidth}%`;
+                progressWidth += 100 / 30;
+                if (progressWidth >= 100) {
+                    progressWidth = 100;
+                }
+                document.getElementById("sos-bar").style.width = `${progressWidth}%`;
             }, 100);
 
-            // 3秒到期触发
             sosTimer = setTimeout(() => {
                 clearInterval(progressInterval);
-                speak("正在为您紧急求助，已连线大儿子与女儿，并同步您的定位，请别慌张。");
-                if(navigator.vibrate) navigator.vibrate([500, 250, 500, 250, 500]);
-                alert("【模拟安全响应】已向所有监护人发送包含当前GPS位置的警报！");
+                speak("正在联系家人，并发送您的当前位置，请不要着急。");
+                if (navigator.vibrate) {
+                    navigator.vibrate([500, 250, 500, 250, 500]);
+                }
+                alert("已向家人发送求助提醒，并同步当前位置。");
                 resetSOSCard();
             }, 3000);
         }
@@ -531,34 +660,33 @@
         function endSOSListen() {
             clearInterval(progressInterval);
             clearTimeout(sosTimer);
-            // 如果没满3秒就松手，自动丝滑回退，判定为老人误触或取消行为
-            if(progressWidth < 100) {
+            if (progressWidth < 100) {
                 resetSOSCard();
                 speak("已取消求助");
             }
         }
 
         function resetSOSCard() {
-            document.getElementById('sos-bar').style.width = '0%';
-            document.getElementById('sos-tip-text').innerText = "身体不舒服？长按这里3秒";
+            document.getElementById("sos-bar").style.width = "0%";
+            document.getElementById("sos-tip-text").innerText = "长按3秒，联系家人并发送位置";
             progressWidth = 0;
         }
 
-        // 2-A 底部导航切换机制
         function switchTab(element, tabName) {
-            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-            element.classList.add('active');
-            speak(`切换到${tabName}页面`);
+            document.querySelectorAll(".nav-item").forEach((item) => item.classList.remove("active"));
+            element.classList.add("active");
+            speak(`已切换到${tabName}`);
         }
 
-        // 时钟同步
-        function initClock() {
+        function updateClock() {
             const now = new Date();
-            document.getElementById('live-clock').innerText = 
-                `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            document.getElementById("live-clock").innerText =
+                `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+            document.getElementById("greeting-text").innerText = "今天安排，清晰可见";
         }
-        setInterval(initClock, 1000);
-        initClock();
+
+        setInterval(updateClock, 1000);
+        updateClock();
     </script>
 </body>
 </html>
