@@ -601,6 +601,7 @@
         let sosTimer = null;
         let progressWidth = 0;
         let progressInterval = null;
+        let sosPressStarted = false;
 
         function speak(text) {
             if ("speechSynthesis" in window) {
@@ -634,6 +635,7 @@
         function startSOSListen() {
             clearInterval(progressInterval);
             clearTimeout(sosTimer);
+            sosPressStarted = true;
             progressWidth = 0;
             document.getElementById("sos-bar").style.width = "0%";
             document.getElementById("sos-tip-text").innerText = "请按住，不要松手...";
@@ -660,16 +662,18 @@
         function endSOSListen() {
             clearInterval(progressInterval);
             clearTimeout(sosTimer);
-            if (progressWidth < 100) {
+            if (sosPressStarted && progressWidth < 100) {
                 resetSOSCard();
                 speak("已取消求助");
             }
+            sosPressStarted = false;
         }
 
         function resetSOSCard() {
             document.getElementById("sos-bar").style.width = "0%";
             document.getElementById("sos-tip-text").innerText = "长按3秒，联系家人并发送位置";
             progressWidth = 0;
+            sosPressStarted = false;
         }
 
         function switchTab(element, tabName) {
