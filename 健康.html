@@ -378,10 +378,11 @@
         }
 
         .summary-strip {
-            padding: 14px 16px;
-            border-radius: 20px;
-            background: linear-gradient(180deg, #f6efe6 0%, #f2e8dd 100%);
-            border: 1px solid #e7dacb;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 18px;
+            background: rgba(244, 237, 228, 0.72);
+            border: 1px solid var(--line);
         }
 
         .summary-label {
@@ -392,8 +393,8 @@
 
         .summary-text {
             margin-top: 6px;
-            font-size: 17px;
-            color: var(--text-strong);
+            font-size: 16px;
+            color: var(--text-main);
             font-weight: 700;
         }
 
@@ -639,17 +640,14 @@
                                 <div class="metric-state"><span class="metric-pill">正常</span></div>
                             </div>
                         </div>
+                        <div class="summary-strip">
+                            <div class="summary-label">今日状态</div>
+                            <div class="summary-text">状态平稳，按时用药即可。</div>
+                        </div>
                         <div class="metrics-meta">
                             <div class="metrics-update">最近更新：09:20</div>
                             <a class="action-link" href="javascript:void(0)">记录身体状态</a>
                         </div>
-                    </div>
-                </section>
-
-                <section class="section">
-                    <div class="summary-strip">
-                        <div class="summary-label">今日状态</div>
-                        <div class="summary-text">状态平稳，按时用药即可。</div>
                     </div>
                 </section>
 
